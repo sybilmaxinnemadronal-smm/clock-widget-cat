@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<style>
+  /* Change these to restyle the widget */
+  :root {
+    --gif: url("background.gif");   /* your GIF's file name */
+    --text: #ffffff;
+    --shade: rgba(0, 0, 0, 0.3);    /* darkens the GIF so the time is readable */
+    --corners: 4vmin;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: transparent; }
+  body { display: grid; place-items: center; }
+
+  .widget {
+    width: min(100vw, 100vh);
+    aspect-ratio: 1 / 1;            /* square: 2x2 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--corners);
+    background: linear-gradient(var(--shade), var(--shade)),
+                var(--gif) center / cover no-repeat,
+                #4b4466;            /* shows if the GIF is missing */
+    color: var(--text);
+    font-family: "Fredoka", system-ui, sans-serif;
+    text-shadow: 0 0.4vmin 1.5vmin rgba(0, 0, 0, 0.5);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sizes follow the widget, so it scales when you resize the embed */
+  #time { font-size: 24vmin; font-weight: 600; line-height: 1; }
+  #ampm { font-size: 0.32em; font-weight: 500; margin-left: 0.3em; }
+  #date { font-size: 6vmin; font-weight: 500; margin-top: 0.3em; }
+</style>
+</head>
+<body>
+  <main class="widget">
+    <div id="time"><span id="clock">--:--</span><span id="ampm"></span></div>
+    <div id="date"></div>
+  </main>
+
+<script>
+  const USE_24_HOUR = false;
+
+  function tick() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, "0");
+    let suffix = "";
+
+    if (!USE_24_HOUR) {
+      suffix = h < 12 ? "AM" : "PM";
+      h = h % 12 || 12;
+    }
+
+    document.getElementById("clock").textContent = h + ":" + m;
+    document.getElementById("ampm").textContent = suffix;
+    document.getElementById("date").textContent =
+      now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
